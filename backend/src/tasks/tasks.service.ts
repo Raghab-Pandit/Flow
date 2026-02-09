@@ -12,8 +12,8 @@ export class TasksService {
         return rows
     }
 
-    async createData(task : String , date : Date){
-        const { rows } = await this.pool.query('INSERT INTO tasks(task, date) VALUES ($1, $2)', [task, date])
-        return rows;
+    async createData(task : string , date : Date){
+        const { rows } = await this.pool.query('INSERT INTO tasks(task, deadline_at) VALUES ($1, $2)', [task, date])
+        return rows[0];
     }
 }
